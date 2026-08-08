@@ -1,0 +1,22 @@
+GITHUB PAGES LINK TEMPLATES
+===========================
+
+1. Create a repository:
+https://github.com/new
+
+2. Open Pages settings after replacing both placeholders:
+https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY/settings/pages
+
+3. Normal project-site dashboard URL:
+https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY/
+
+4. Special account-site URL when the repository is named exactly
+   YOUR_GITHUB_USERNAME.github.io:
+https://YOUR_GITHUB_USERNAME.github.io/
+
+PAGES SETTINGS
+==============
+Source: Deploy from a branch
+Branch: main
+Folder: /(root)
+Then select Save.

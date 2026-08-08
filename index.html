@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Two-panel disaster recovery dashboard with hierarchical filtering, narrative filtering, geographic maps, funding timelines, and aggregate downloads.">
+  <title>Disaster Dashboard</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/app.css">
+</head>
+<body>
+  <noscript>
+    <div class="fatal-message">This dashboard requires JavaScript.</div>
+  </noscript>
+
+  <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <h1>Loading Disaster Dashboard</h1>
+      <p id="loading-message">Preparing the browser-only data engine…</p>
+      <div class="progress-track"><div id="loading-progress" class="progress-bar"></div></div>
+      <p class="loading-note">The first visit loads the processed finance data into your browser. No Python server is required.</p>
+    </div>
+  </div>
+
+  <main id="app" class="app-shell" hidden>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">STATIC GITHUB PAGES EDITION</p>
+        <h1>🌪️ Disaster Dashboard: Hierarchical Dropdowns &amp; Narrative Filtering</h1>
+        <p class="header-copy">Compare two independent scenarios across seven linked filters; map financial activity by state, enhanced county/county-equivalent, matched city/place point, or 2010 Census urban area; review linked narrative excerpts; and download aggregate results and figures.</p>
+        <p class="header-copy"><strong>Geographic interpretation:</strong> state assignment is direct. Enhanced county coverage combines direct county text and the primary county of a conservatively matched city/place. City symbols are matched points, not municipal boundary polygons.</p>
+      </div>
+      <div id="data-badges" class="data-badges" aria-label="Dataset summary"></div>
+    </header>
+
+    <div id="global-error" class="global-error" hidden></div>
+
+    <section id="panel-grid" class="panel-grid" aria-label="Dashboard comparison panels"></section>
+
+    <section class="method-notes">
+      <p><strong>Data and export notes.</strong> Financial values are source-quarter transactions, so cumulative curves are chronological cumulative net sums and may decline when a reversal, correction, or deobligation occurs. Aggregate downloads contain summarized quarter-by-geography records, not raw finance rows or raw full narrative text.</p>
+      <p><strong>City/place data attribution.</strong> City/place coordinates and primary-county attributes are derived from the user-supplied SimpleMaps U.S. Cities database. Census cartographic boundary files provide state, county, and 2010 urban-area polygons.</p>
+      <p><strong>Static-site limitation.</strong> GitHub Pages is public static hosting. This edition intentionally performs all filtering and aggregation in the visitor’s browser and cannot provide server-side authentication.</p>
+    </section>
+
+    <footer class="site-footer">
+      <span id="build-stamp"></span>
+      <span>Browser-only GitHub Pages application</span>
+    </footer>
+  </main>
+
+  <script src="./assets/vendor/plotly-3.3.1.min.js"></script>
+  <script src="./data/bootstrap.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
